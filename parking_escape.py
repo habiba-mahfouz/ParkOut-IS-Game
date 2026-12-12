@@ -1,4 +1,5 @@
 import sys
+from turtle import pos
 import pygame
 from pathlib import Path
 
@@ -190,6 +191,130 @@ class Game:
             long_side if horiz else short_side,
             short_side if horiz else long_side,
         )
+    def create_board(self, state=None):
+     if state is None:
+        state = self.state
+
+     board = [[0 for _ in range(N)] for _ in range(N)]
+
+     for i, car in enumerate(self.cars):
+        color, col, row, length, horiz = car
+        pos = state[i]
+
+        for j in range(length):
+            if horiz:
+                board[row][pos + j] = i + 1
+            else:
+                board[pos + j][col] = i + 1
+
+     return board
+    def get_state_key(self, state=None):
+     if state is None:
+        state = self.state
+
+     return tuple(state)
+    def get_successors(self, state=None):
+     if state is None:
+        state = self.state
+
+     successors = []
+
+     for i, car in enumerate(self.cars):
+        length = car[3]
+        current_pos = state[i]
+
+        for direction in (-1, 1):
+            pos = current_pos + direction
+
+            while 0 <= pos <= N - length:
+                new_state = list(state)
+                new_state[i] = pos
+
+                if not self.is_valid_state(new_state):
+                    break
+
+                successors.append(tuple(new_state))
+                pos += direction
+
+     return successors
+    def is_goal_state(self, state=None):
+     if state is None:
+        state = self.state
+
+     for i, car in enumerate(self.cars):
+        color, col, row, length, horiz = car
+
+        if color == "red":
+            return horiz and state[i] + length == N
+
+     return False
+    def get_car_position(self, index, state=None):
+     if state is None:
+        state = self.state
+
+     if index < 0 or index >= len(self.cars):
+        return None
+
+     color, col, row, length, horiz = self.cars[index]
+     pos = state[index]
+
+     if horiz:
+      return row, pos
+
+     return pos, col
+    def is_valid_state(self, state):
+     if len(state) != len(self.cars):
+        return False
+
+     board = [[0 for _ in range(N)] for _ in range(N)]
+
+     for i, car in enumerate(self.cars):
+        color, col, row, length, horiz = car
+        pos = state[i]
+
+        if pos < 0 or pos + length > N:
+            return False
+
+        for j in range(length):
+            if horiz:
+                r, c = row, pos + j
+            else:
+                r, c = pos + j, col
+
+            if board[r][c] != 0:
+                return False
+
+            board[r][c] = i + 1
+
+     return True
+    def get_movement_bounds(self, index):
+     current_pos = self.state[index]
+     length = self.cars[index][3]
+
+     min_pos = current_pos
+     max_pos = current_pos
+
+    # Check movement to the left or up
+     for pos in range(current_pos - 1, -1, -1):
+        test_state = self.state.copy()
+        test_state[index] = pos
+
+        if not self.is_valid_state(test_state):
+            break
+
+        min_pos = pos
+
+    # Check movement to the right or down
+     for pos in range(current_pos + 1, N - length + 1):
+        test_state = self.state.copy()
+        test_state[index] = pos
+
+        if not self.is_valid_state(test_state):
+            break
+
+        max_pos = pos
+
+     return min_pos, max_pos
 
     def reset(self):
         self.state = self.initial_state.copy()
@@ -259,6 +384,7 @@ class Game:
             return
         for i in reversed(range(len(self.cars))):
             if self.car_rect(i).collidepoint(pos):
+                min_pos, max_pos = self.get_movement_bounds(i)
                 _, _, _, length, horiz = self.cars[i]
                 self.drag = {
                     "index": i,
@@ -266,7 +392,8 @@ class Game:
                     "start": pos[0] if horiz else pos[1],
                     "from": self.state[i],
                     "now": self.state[i],
-                    "max": N - length,
+                    "min": min_pos,
+                    "max": max_pos,
                 }
                 return
 
@@ -275,7 +402,7 @@ class Game:
         if not self.drag or pos is None:
             return
         d = self.drag
-        d["now"] = max(0, min(d["max"], d["from"] + (pos[d["axis"]] - d["start"]) / CELL))
+        d["now"] = max(d["min"], min(d["max"], d["from"] + (pos[d["axis"]] - d["start"]) / CELL))
 
     def mouse_up(self):
         self.pressed_button = None
@@ -660,4 +787,5 @@ class Game:
 
 if __name__ == "__main__":
     pygame.init()
-    Game().run()
+    Game().run() 
+
