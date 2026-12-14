@@ -1,0 +1,32 @@
+LEVELS = {
+    "Easy": [
+        ("orange", 0, 1, 2, True),
+        ("red", 0, 2, 2, True),
+        ("gray", 2, 2, 2, False),
+        ("blue", 4, 1, 2, False),
+        ("yellow", 1, 4, 2, True),
+    ],
+    "Medium": [
+        ("orange", 0, 1, 2, True),
+        ("red", 0, 2, 2, True),
+        ("teal", 0, 3, 2, False),
+        ("gray", 2, 2, 2, False),
+        ("purple", 3, 1, 3, False),
+        ("blue", 4, 1, 2, False),
+        ("yellow", 1, 4, 2, True),
+        ("green", 3, 4, 2, True),
+    ],
+    "Hard": [
+        ("purple", 1, 0, 3, True),
+        ("orange", 0, 1, 2, True),
+        ("red", 0, 2, 2, True),
+        ("teal", 0, 3, 2, False),
+        ("gray", 2, 2, 2, False),
+        ("purple", 3, 1, 3, False),
+        ("blue", 4, 1, 2, False),
+        ("green", 5, 1, 2, False),
+        ("yellow", 1, 4, 2, True),
+        ("green", 3, 4, 2, True),
+        ("blue", 2, 5, 3, True),
+    ],
+}

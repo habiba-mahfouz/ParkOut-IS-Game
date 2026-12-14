@@ -11,7 +11,14 @@
 
    ```text
    project-folder/
-   ├── parking_escape.py
+   ├── main.py            (run this file)
+   ├── constants.py       (sizes, colors)
+   ├── levels.py          (the 3 levels)
+   ├── board.py           (board / state representation)
+   ├── rules.py           (valid moves, goal check)
+   ├── solver.py          (A* algorithm)
+   ├── evaluation.py      (solution path & testing)
+   ├── ui.py              (drawing and buttons)
    ├── requirements.txt
    └── assets/
        ├── logo.jpg
@@ -21,7 +28,7 @@
        └── solve.png
    ```
 
-   Keep the `assets` folder next to `parking_escape.py`.
+   Keep the `assets` folder next to `main.py`.
 
 ### 2. Install Python
 
@@ -52,7 +59,7 @@ Wait for the installation to finish.
 Run:
 
 ```powershell
-py -3.12 .\parking_escape.py
+py -3.12 .\main.py
 ```
 
 Close the game with the **X** button on its window.
@@ -63,11 +70,11 @@ If Python 3.12 is installed but `py` is not available, check that `python --vers
 
 ```powershell
 python -m pip install -r requirements.txt
-python .\parking_escape.py
+python .\main.py
 ```
 
 ## Common problems
 
 - **`No module named pygame`:** Run the install command above. Use the same Python command (`py -3.12` or `python`) to install and run the game.
-- **An asset file is missing:** Make sure you extracted the full ZIP and kept the `assets` folder next to `parking_escape.py`.
-- **`can't open file`:** Make sure the terminal is open in the folder that contains `parking_escape.py`.
+- **An asset file is missing:** Make sure you extracted the full ZIP and kept the `assets` folder next to `main.py`.
+- **`can't open file`:** Make sure the terminal is open in the folder that contains `main.py`.
